@@ -123,3 +123,13 @@ jobs:
           name: app-debug-noruntime
           path: out/app-debug-noruntime.*
 
+      - name: Publicar APK na release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: motor-teste-v1
+          name: Motor NOVA - teste no A16
+          body: APK do motor compilado do fork, para testar abrir Minecraft 1.20.1 no Galaxy A16.
+          files: out/app-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
